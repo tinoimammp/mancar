@@ -1,19 +1,42 @@
-# mancar
+<p align="center">
+  <img width="120" alt="mancar logo" src="internal/dashboard/static/logo.webp" />
+</p>
 
-**Share what runs on your laptop, from your own server, on your own domain.**
-Like ngrok, but self-hosted: one command gives `localhost` a public HTTPS
+<h1 align="center">mancar</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/tinoimammp/mancar?style=for-the-badge&color=2563eb&label=release" alt="Latest release" />
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-111827?style=for-the-badge" alt="macOS, Linux, Windows" />
+  <img src="https://img.shields.io/badge/self--hosted-Docker-111827?style=for-the-badge" alt="Self-hosted with Docker" />
+  <img src="https://img.shields.io/badge/license-MIT-2563eb?style=for-the-badge" alt="MIT license" />
+</p>
+
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="#core-features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#documentation">Docs</a> ·
+  <a href="docs/SECURITY.md">Security</a>
+</p>
+
+### Your own ngrok, on your own server
+
+**mancar** shares what runs on your laptop with the internet, through **your
+own server and your own domain**. One command gives `localhost` a public HTTPS
 address, and every byte goes through a server you control.
 
-```text
-$ mancar http 3000 --subdomain my-api
+![Left, the server: clone, configure, start until every container is healthy. Right, a client: install, log in, open a tunnel](docs/images/demo.svg)
 
-Forwarding:
-https://my-api.example.com  ->  http://localhost:3000
-```
+---
 
-![The mancar dashboard: live agents, tunnels and traffic](docs/images/overview.png)
+## What is mancar?
 
-## Why mancar
+A self-hosted tunnel in two parts:
+
+| | Runs on | Does |
+| --- | --- | --- |
+| `mancard` | your server (Docker) | receives public traffic, hosts the dashboard |
+| `mancar` | your laptop | connects to the server, forwards to `localhost` |
 
 - **Your domain, your data.** Traffic, logs and accounts live on your server.
   No third party sees your requests, and the only limits are the ones you set.
@@ -27,7 +50,11 @@ https://my-api.example.com  ->  http://localhost:3000
   same address, self-update, a one-line install for macOS, Linux and Windows.
 - **Small.** The whole server runs comfortably on a 1 GB VPS with Docker.
 
-## Share it the way you want
+---
+
+## Core features
+
+### Share it the way you want
 
 | Command | Who can open it |
 | --- | --- |
@@ -42,9 +69,9 @@ app. A password tunnel uses the browser's own login prompt
 (`curl -u client:s3cret-pass` from scripts). Either way, refused visitors never
 reach your app.
 
-![The Restricted page a visitor without access sees](docs/images/restricted.png)
+<p><img width="450" alt="The Restricted page a visitor without access sees" src="docs/images/restricted.png" /></p>
 
-## See what's happening
+### See every request
 
 Requests appear in your terminal as they arrive. Static files are folded into
 one line, so the requests that matter stand out:
@@ -60,24 +87,33 @@ The dashboard's **Requests** page keeps the full request and response
 (encrypted, deleted automatically), lets you **replay** it against your
 tunnel, or copy it as `curl`. Handy for debugging webhooks.
 
-![A captured request with replay and copy as curl](docs/images/request-detail.png)
+<p><img width="450" alt="A captured request with replay and copy as curl" src="docs/images/request-detail.png" /></p>
 
-| Every client and tunnel, live | Light or dark |
-| --- | --- |
-| ![Agents and tunnels](docs/images/tunnels.png) | ![The dashboard in dark mode](docs/images/overview-dark.png) |
+### A dashboard for the whole team
+
+Live clients and tunnels, traffic per hostname and user, tokens, accounts with
+admin and user roles, and an activity log. Users see only their own tunnels,
+tokens and requests; admins see everything.
+
+<p><img width="450" alt="The mancar dashboard: live agents, tunnels and traffic" src="docs/images/overview.png" /></p>
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img width="700" alt="Every client and tunnel, live" src="docs/images/tunnels.png" />
+</p>
+<p align="center">
+  <img width="700" alt="The dashboard in dark mode" src="docs/images/overview-dark.png" />
+</p>
+<p align="center">
+  <img width="700" alt="The first-run setup wizard" src="docs/images/setup.png" />
+</p>
 
 ---
 
 ## Get started
-
-![Left, the server: clone, configure, start until every container is healthy. Right, a laptop: install, log in, open a tunnel](docs/images/demo.svg)
-
-mancar has two parts:
-
-| | Runs on | Does |
-| --- | --- | --- |
-| `mancard` | your server (Docker) | receives public traffic, hosts the dashboard |
-| `mancar` | your laptop | connects to the server, forwards to `localhost` |
 
 Already have a server? Skip to [Use the client](#use-the-client).
 
@@ -117,17 +153,17 @@ docker compose pull && docker compose up -d --wait
 Already running nginx on 80/443? Use [docs/NGINX.md](docs/NGINX.md) instead;
 your other sites keep working.
 
-**4. Create the first admin.** Open `https://YOUR_DOMAIN/dashboard/` straight
-away: a fresh server greets you with a short setup wizard (welcome, admin
-account, done) and signs you in. Do it right after starting, because until an
-admin exists whoever opens the page first gets the wizard. Prefer the command
-line? On the server:
+**4. Create the first admin.** Open `https://YOUR_DOMAIN/dashboard/`: a fresh
+server greets you with a short setup wizard (welcome, admin account, done) and
+signs you in. Prefer the command line? On the server:
 
 ```bash
 docker compose exec gateway /mancard user create admin --admin
 ```
 
-![The first-run setup wizard](docs/images/setup.png)
+> [!IMPORTANT]
+> Create the admin right after starting. Until an admin exists, whoever opens
+> the dashboard first gets the setup wizard.
 
 **5. Invite people.** Let them run `mancar login` (below), or create a token
 under **Tokens → New token**. To let people sign up on their own, set
@@ -178,6 +214,8 @@ Your browser opens: sign in, check that the code matches your terminal, click
 mancar http 3000 --subdomain my-api   # https://my-api.YOUR_DOMAIN
 ```
 
+---
+
 ## Everyday commands
 
 ```bash
@@ -225,6 +263,8 @@ mancar stop         # stop everything
 - **Environment:** `MANCAR_SERVER` and `MANCAR_TOKEN` override the config file;
   `MANCAR_NO_UPDATE_CHECK=1` turns off update checks.
 
+---
+
 ## All features
 
 | Area | Feature | |
@@ -257,6 +297,8 @@ mancar stop         # stop everything
 
 Details: [docs/STATUS.md](docs/STATUS.md).
 
+---
+
 ## How it works
 
 ```text
@@ -270,6 +312,8 @@ laptop listens to the internet and no router setup is needed. The server maps
 `name.YOUR_DOMAIN` to the client that owns it and streams each request through
 that connection. HTTPS is handled by the bundled Caddy (one wildcard
 certificate) or by your own nginx.
+
+---
 
 ## Documentation
 
