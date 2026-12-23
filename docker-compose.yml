@@ -40,7 +40,7 @@ services:
   # postgres service directly (pg_dump and a one-transaction restore do not
   # belong behind a transaction pooler).
   pgbouncer:
-    image: edoburu/pgbouncer:v1.26.1-p0
+    image: edoburu/pgbouncer:v1.26.2-p0
     restart: unless-stopped
     depends_on:
       postgres:
